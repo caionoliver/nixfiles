@@ -18,20 +18,51 @@
     homeDirectory = homeDir;
   };
 
+  # NOTE: .local/bin in $PATH
+  home.sessionPath = [
+    "$HOME/.local/bin"
+  ];
+
+  programs.bash.enable = true;
+
   nixpkgs.config.permittedInsecurePackages = [
     "electron-39.8.10"
   ];
 
   home.packages = with pkgs; [
+    # media and socials
     spotify
     telegram-desktop
     gimp
     mpv
+
+    # productivity
+    libreoffice-qt
     pdfstudioviewer
-    # masterpdfeditor
+    masterpdfeditor
     obsidian
+    syncthing
+
+    # security
     bitwarden-desktop
+    ente-auth
+    proton-vpn
+
+    # utils
+    cabextract
+    fzf
+    killall
+    htop
+    pulseaudio
+    python3
     qbittorrent
+    ripgrep
+    which
+    gnutar
+    unrar
+    unzip
+    p7zip
+
   ];
 
   fonts.fontconfig.enable = true;

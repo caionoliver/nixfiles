@@ -20,7 +20,9 @@ in
       lutris
       mangohud
       protonup-qt
-      hydralauncher
+      protonplus
+      winetricks
+      wineWow64Packages.stable
     ];
     environment.sessionVariables = {
       STEAM_EXTRA_COMPAT_TOOLS_PATHS =

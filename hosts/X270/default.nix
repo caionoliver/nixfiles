@@ -6,8 +6,22 @@
     inputs.hardware.nixosModules.lenovo-thinkpad-x270
     ./hardware-configuration.nix
   ];
+
   # NOTE: All local modules are imported by default; must be disabled explicitly.
-  nm.libvirt.enable = false;
+  nm = {
+    libvirt.enable = false;
+
+    system = {
+      audio.alsa.support32Bit = true;
+      gpu = {
+        acceleration.enable = true;
+        drivers = [ "intel" ];
+        support32Bit = true;
+      };
+      bluetooth.enable = true;
+      power.enable = true;
+    };
+  };
 
   boot.loader = {
     systemd-boot.enable = true;
@@ -49,6 +63,8 @@
   };
   services.desktopManager.plasma6.enable = true;
 
+  programs.ydotool.enable = true;
+
   # NOTE: "username" or "mainUser" are defined in flake.nix!
   users.users.${mainUser} = {
     description = "Caio"; # Change as you like;
@@ -60,6 +76,7 @@
       "networkmanager"
       "adbusers"
       "libvirt"
+      "ydotool"
     ];
   };
 
@@ -88,7 +105,6 @@
     vim
     curl
     wget
-    android-tools
   ];
 
   fonts.packages = with pkgs; [
@@ -99,7 +115,6 @@
 
   programs = {
     firefox.enable = true;
-    java.enable = true; # needed for gdzx/audiosource
     appimage = {
       enable = true;
       binfmt = true;

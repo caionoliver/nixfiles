@@ -16,6 +16,20 @@ in
         zlib
         xz
         zstd
+        bzip2
+        libffi
+        sqlite
+        ncurses
+        readline
+        curl
+        libbsd
+        libxml2
+
+        # System
+        systemd
+        util-linux
+        libcap
+        libusb1
 
         # File system
         e2fsprogs
@@ -27,6 +41,8 @@ in
         libogg
         libpulseaudio
         libvorbis
+        libsndfile
+        openal
         pipewire
 
         # Graphics
@@ -36,8 +52,18 @@ in
         libdrm
         libgbm
         libGL
+        libglvnd
         libvdpau
+        libva
         vulkan-loader
+
+        # Images / media
+        libpng
+        libjpeg
+        libwebp
+        libtiff
+        gdk-pixbuf
+        ffmpeg
 
         # GTK / UI
         atk
@@ -45,6 +71,7 @@ in
         at-spi2-core
         cups
         dbus
+        gtk2
         gtk3
         gtk4
         harfbuzz
@@ -53,12 +80,37 @@ in
         nss
         pango
 
+        # Qt
+        libinput
+        libevdev
+        mtdev
+        double-conversion
+        pcre2
+        md4c
+        libb2
+
         # X11 / Wayland
         libxcb
         libxkbcommon
         libxmu
         wayland
         libxcb-cursor
+        libx11
+        libxext
+        libxrender
+        libxi
+        libxrandr
+        libxcursor
+        libxfixes
+        libxcomposite
+        libxdamage
+        libxtst
+        libsm
+        libice
+        libxcb-image
+        libxcb-keysyms
+        libxcb-render-util
+        libxcb-wm
 
         # Misc
         krb5
@@ -68,6 +120,7 @@ in
 
         # Crypto
         libxcrypt
+        libxcrypt-legacy
 
         # SDL2
         SDL2
