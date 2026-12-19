@@ -5,7 +5,10 @@
   imports = [
     inputs.hardware.nixosModules.lenovo-thinkpad-x270
     ./hardware-configuration.nix
+    ./disko.nix
   ];
+
+  disko.enableConfig = false;
 
   # NOTE: All local modules are imported by default; must be disabled explicitly.
   nm = {

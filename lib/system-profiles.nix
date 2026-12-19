@@ -7,6 +7,8 @@
       specialArgs = { inherit inputs self hostName mainUser; };
 
       modules = [
+        inputs.disko.nixosModules.disko
+
         {
           imports = [ self.metaModules.nixos ];
 
