@@ -25,23 +25,21 @@
 
   programs.bash.enable = true;
 
-  nixpkgs.config.permittedInsecurePackages = [
-    "electron-39.8.10"
-  ];
-
   home.packages = with pkgs; [
     # media and socials
     spotify
     telegram-desktop
     gimp
     mpv
+    runelite
 
     # productivity
     libreoffice-qt
     pdfstudioviewer
-    masterpdfeditor
     obsidian
+    pdfcraft
     syncthing
+    syncthingtray
 
     # security
     bitwarden-desktop

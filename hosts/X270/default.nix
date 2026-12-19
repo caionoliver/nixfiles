@@ -23,26 +23,28 @@
     };
   };
 
-  boot.loader = {
-    systemd-boot.enable = true;
-    efi = {
-      canTouchEfiVariables = true;
-      efiSysMountPoint = "/boot";
+  boot = {
+    loader = {
+      systemd-boot.enable = true;
+      efi = {
+        canTouchEfiVariables = true;
+        efiSysMountPoint = "/boot";
+      };
+      timeout = 0;
     };
-    timeout = 0;
-  };
 
-  boot.plymouth = {
-    enable = true;
-    theme = "bgrt";
+    plymouth = {
+      enable = true;
+      theme = "bgrt";
+    };
+
+    consoleLogLevel = 3;
+    kernelParams = [
+      "quiet"
+      "udev.log_level=3"
+      "systemd.show_status=auto"
+    ];
   };
-  boot.consoleLogLevel = 3;
-  boot.initrd.verbose  = false;
-  boot.kernelParams = [
-    "quiet"
-    "udev.log_level=3"
-    "systemd.show_status=auto"
-  ];
 
   time.timeZone = "America/Bahia";
 
@@ -62,8 +64,12 @@
     wayland.enable = true;
   };
   services.desktopManager.plasma6.enable = true;
-
-  programs.ydotool.enable = true;
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [
+    elisa
+    okular
+    plasma-browser-integration
+  ];
+  programs.kde-pim.enable = false; # Uninstall Akonadi, KMail, Kontact... etc.
 
   # NOTE: "username" or "mainUser" are defined in flake.nix!
   users.users.${mainUser} = {
@@ -74,8 +80,7 @@
       "wheel"
       "audio"
       "networkmanager"
-      "adbusers"
-      "libvirt"
+      "video"
       "ydotool"
     ];
   };
@@ -113,12 +118,23 @@
     freefont_ttf
   ];
 
+  programs.firefox = {
+    enable = true;
+    languagePacks = [
+      "en-US"
+      "pt-BR"
+    ];
+    preferences = {
+      "intl.locale.requested" = "pt-BR";
+    };
+  };
+
   programs = {
-    firefox.enable = true;
     appimage = {
       enable = true;
       binfmt = true;
     };
+    ydotool.enable = true;
   };
 
   services.flatpak.enable = true;

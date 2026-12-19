@@ -71,7 +71,6 @@ in
         at-spi2-core
         cups
         dbus
-        gtk2
         gtk3
         gtk4
         harfbuzz

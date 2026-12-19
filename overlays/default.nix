@@ -8,5 +8,9 @@
     valkey = prev.valkey.overrideAttrs (oldAttrs: {
       doCheck = false;
     });
+
+    syncthingtray = prev.syncthingtray.overrideAttrs (oldAttrs: {
+      doCheck = false;
+    });
   };
 }

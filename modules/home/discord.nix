@@ -3,14 +3,22 @@
 
 let
   cfg = config.hm.discord;
-  pkgs-unstable = import inputs.nixpkgs-unstable {
+
+  unstable = import inputs.nixpkgs-unstable {
     system = pkgs.stdenv.hostPlatform.system;
-    config.allowUnfree = true; # Discord é unfree
+    config.allowUnfree = true;
   };
 in {
-  options.hm.discord.enable = lib.mkEnableOption "Discord (from nixpkgs-unstable, with Krisp working via FHS)";
+  options.hm.discord.enable = lib.mkEnableOption "Discord install and manage settings";
 
   config = lib.mkIf cfg.enable {
-    home.packages = [ pkgs-unstable.discord ];
+    programs.discord = {
+      enable = true;
+      package = unstable.discord;
+      settings = {
+        DANGEROUS_ENABLE_DEVTOOLS_ONLY_ENABLE_IF_YOU_KNOW_WHAT_YOURE_DOING = true;
+        SKIP_HOST_UPDATE = true;
+      };
+    };
   };
 }
